@@ -1,0 +1,263 @@
+{
+  "info": {
+    "name": "ODataLab - PDI API",
+    "description": "Coleção de testes para endpoints OData do PDI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar Todos os PDIs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis"]
+        }
+      }
+    },
+    {
+      "name": "Obter PDI por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis(1)",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis(1)"]
+        }
+      }
+    },
+    {
+      "name": "Filtrar PDIs em Andamento",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis?$filter=Status eq ODataLab.Models.StatusPdi'EmAndamento'",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis"],
+          "query": [
+            {
+              "key": "$filter",
+              "value": "Status eq ODataLab.Models.StatusPdi'EmAndamento'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filtrar por Responsável",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis?$filter=contains(Responsavel, 'Silva')",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis"],
+          "query": [
+            {
+              "key": "$filter",
+              "value": "contains(Responsavel, 'Silva')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ordenar por Prioridade",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis?$orderby=PrioridadeNivel",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis"],
+          "query": [
+            {
+              "key": "$orderby",
+              "value": "PrioridadeNivel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Selecionar Campos Específicos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis?$select=Titulo,Responsavel,Status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis"],
+          "query": [
+            {
+              "key": "$select",
+              "value": "Titulo,Responsavel,Status"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Expandir Ações",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis?$expand=Acoes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis"],
+          "query": [
+            {
+              "key": "$expand",
+              "value": "Acoes"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Query Complexa",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis?$filter=PrioridadeNivel eq 1&$orderby=DataInicio desc&$expand=Acoes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis"],
+          "query": [
+            {
+              "key": "$filter",
+              "value": "PrioridadeNivel eq 1"
+            },
+            {
+              "key": "$orderby",
+              "value": "DataInicio desc"
+            },
+            {
+              "key": "$expand",
+              "value": "Acoes"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Contar PDIs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis/$count",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis", "$count"]
+        }
+      }
+    },
+    {
+      "name": "Paginação (Top 2, Skip 0)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis?$top=2&$skip=0",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis"],
+          "query": [
+            {
+              "key": "$top",
+              "value": "2"
+            },
+            {
+              "key": "$skip",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Criar Novo PDI",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Titulo\": \"Desenvolvimento em Cloud\",\n  \"Descricao\": \"Aprender AWS e Azure\",\n  \"Responsavel\": \"Ana Silva\",\n  \"DataInicio\": \"2026-05-01T00:00:00-03:00\",\n  \"DataConclusao\": null,\n  \"Status\": \"NaoIniciado\",\n  \"AreaDesenvolvimento\": \"Cloud Computing\",\n  \"PrioridadeNivel\": 2\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis"]
+        }
+      }
+    },
+    {
+      "name": "Atualizar PDI",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Titulo\": \"Desenvolvimento em Liderança - Atualizado\",\n  \"Descricao\": \"Aprimorar habilidades de liderança e gestão de equipes - Versão Atualizada\",\n  \"Responsavel\": \"João Silva\",\n  \"DataInicio\": \"2026-01-01T00:00:00-03:00\",\n  \"DataConclusao\": null,\n  \"Status\": \"EmAndamento\",\n  \"AreaDesenvolvimento\": \"Soft Skills\",\n  \"PrioridadeNivel\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis(1)",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis(1)"]
+        }
+      }
+    },
+    {
+      "name": "Deletar PDI",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5158/odata/Pdis(3)",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5158",
+          "path": ["odata", "Pdis(3)"]
+        }
+      }
+    }
+  ]
+}
